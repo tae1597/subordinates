@@ -1,6 +1,6 @@
 // C:\Users\Tae\.gemini\antigravity\scratch\subordinates\src\main.rs
 
-use std::io::{self, Read, Write, BufWriter};
+use std::io::{self, BufWriter, Read, Write};
 
 /// Parses the next u32 from the raw byte slice.
 /// Leverages fast direct matching on byte values to skip ASCII whitespace and read digits.
@@ -53,10 +53,10 @@ fn solve_leaf_to_root(n: usize, parent_lookup: &[u32]) -> Vec<u32> {
 
         if current_node != 1 {
             let parent_node = parent_lookup[current_node] as usize;
-            
+
             // Add subtree size (subordinates of current_node + 1 for current_node itself)
             subordinates_count[parent_node] += subordinates_count[current_node] + 1;
-            
+
             // Decrement remaining child counts of the parent
             child_counts[parent_node] -= 1;
             if child_counts[parent_node] == 0 {
@@ -73,23 +73,23 @@ fn main() -> io::Result<()> {
     // This allows single-pass, sequential, non-blocking cache-friendly memory scans.
     let mut raw_buffer = Vec::new();
     io::stdin().read_to_end(&mut raw_buffer)?;
-    
+
     let mut byte_cursor = 0;
     let n = match parse_next_u32(&raw_buffer, &mut byte_cursor) {
         Some(val) => val as usize,
         None => return Ok(()),
     };
-    
+
     let mut parent_lookup = vec![0u32; n + 1];
     for offset_idx in 2..=n {
         if let Some(parent_val) = parse_next_u32(&raw_buffer, &mut byte_cursor) {
             parent_lookup[offset_idx] = parent_val;
         }
     }
-    
+
     // Deploy Algorithm B (Leaf-to-Root topological reduction) as the primary execution engine.
     let subordinates_count = solve_leaf_to_root(n, &parent_lookup);
-    
+
     let stdout = io::stdout();
     let mut writer_buffer = BufWriter::new(stdout.lock());
     for offset_idx in 1..=n {
@@ -99,6 +99,6 @@ fn main() -> io::Result<()> {
         }
     }
     writeln!(writer_buffer)?;
-    
+
     Ok(())
 }

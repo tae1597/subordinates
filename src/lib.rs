@@ -24,7 +24,7 @@ pub fn solve_iterative_dfs(n: usize, parent_lookup: &[u32]) -> Vec<u32> {
     if n == 0 {
         return Vec::new();
     }
-    
+
     // Step 1: Count children for each node to construct prefix-sum offsets.
     let mut child_counts = vec![0u32; n + 1];
     for offset_idx in 2..=n {
@@ -61,7 +61,7 @@ pub fn solve_iterative_dfs(n: usize, parent_lookup: &[u32]) -> Vec<u32> {
         if child_idx < child_end {
             // Re-push parent with the next child index for when we backtrack.
             dfs_stack_buffer.push((node, child_idx + 1));
-            
+
             // Push child node to visit next.
             let child_node = flat_edges_buffer[child_idx];
             dfs_stack_buffer.push((child_node, child_offsets[child_node as usize] as usize));
@@ -111,10 +111,10 @@ pub fn solve_leaf_to_root(n: usize, parent_lookup: &[u32]) -> Vec<u32> {
 
         if current_node != 1 {
             let parent_node = parent_lookup[current_node] as usize;
-            
+
             // Add subtree size (subordinates of current_node + 1 for current_node itself)
             subordinates_count[parent_node] += subordinates_count[current_node] + 1;
-            
+
             // Decrement remaining child counts of the parent
             child_counts[parent_node] -= 1;
             if child_counts[parent_node] == 0 {
@@ -135,10 +135,10 @@ mod tests {
         let n = 5;
         // Parents of node 2, 3, 4, 5 (1-based index mapping: parent[2]=1, parent[3]=1, parent[4]=2, parent[5]=2)
         let parent_lookup = vec![0, 0, 1, 1, 2, 2];
-        
+
         let result_dfs = solve_iterative_dfs(n, &parent_lookup);
         let result_topo = solve_leaf_to_root(n, &parent_lookup);
-        
+
         assert_eq!(&result_dfs[1..=n], &[4, 2, 0, 0, 0]);
         assert_eq!(&result_topo[1..=n], &[4, 2, 0, 0, 0]);
     }

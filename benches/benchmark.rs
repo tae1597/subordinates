@@ -1,6 +1,6 @@
 // C:\Users\Tae\.gemini\antigravity\scratch\subordinates\benches\benchmark.rs
 
-use criterion::{criterion_group, criterion_main, Criterion, BenchmarkId};
+use criterion::{criterion_group, criterion_main, BenchmarkId, Criterion};
 use subordinates::{solve_iterative_dfs, solve_leaf_to_root};
 
 fn generate_star(n: usize) -> Vec<u32> {
@@ -35,7 +35,7 @@ fn generate_random(n: usize) -> Vec<u32> {
 fn bench_subordinates(c: &mut Criterion) {
     let sizes = [100, 5000, 100000];
     let mut group = c.benchmark_group("Subordinates Algorithms");
-    
+
     for &n in sizes.iter() {
         // --- STAR TOPOLOGY ---
         let star_parents = generate_star(n);
